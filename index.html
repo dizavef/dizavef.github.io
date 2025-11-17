@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dave Forsyth | Personal Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Personal homepage of Dave Forsyth – tech tinkerer, dog person, and co-owner of Playday Pups in Burlington, Ontario." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.25);
+      --radius-xl: 1.75rem;
+      --shadow-soft: 0 22px 45px rgba(15, 23, 42, 0.9);
+      --shadow-subtle: 0 12px 24px rgba(15, 23, 42, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", 
+                   "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 950px;
+      padding: 2.5rem 1.5rem 3rem;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,0.96));
+      border-radius: 2rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(22px);
+      padding: 2rem 2.5rem 2.3rem;
+    }
+
+    @media (min-width: 900px) {
+      .card {
+        padding: 2.5rem 3rem 2.7rem;
+      }
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #4f46e5 45%, #0f172a 75%);
+      border: 2px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    .title-block h1 {
+      margin: 0 0 0.1rem;
+      font-size: clamp(1.9rem, 2.4vw + 1.2rem, 2.6rem);
+      letter-spacing: 0.03em;
+    }
+
+    .title-block p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.78rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--muted);
+      background: radial-gradient(circle at top, rgba(15,23,42,0.9), rgba(15,23,42,0.7));
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.25);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr);
+      gap: 1.7rem;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .panel {
+      border-radius: 1.5rem;
+      border: 1px solid var(--border);
+      padding: 1.35rem 1.5rem 1.4rem;
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.12), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(129,140,248,0.22), transparent 60%),
+        linear-gradient(155deg, rgba(15,23,42,0.98), rgba(15,23,42,0.95));
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .panel h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .panel p {
+      margin: 0 0 0.6rem;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #d1d5db;
+    }
+
+    .panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--muted);
+    }
+
+    .playday-card {
+      margin-top: 0.85rem;
+      border-radius: 1.1rem;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 60%),
+      linear-gradient(135deg, rgba(15,23,42,0.97), rgba(15,23,42,0.93));
+      padding: 0.95rem 1rem 1rem;
+    }
+
+    .playday-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #bae6fd;
+      opacity: 0.9;
+    }
+
+    .playday-tag span {
+      width: 18px;
+      height: 1px;
+      background: rgba(191, 219, 254, 0.9);
+    }
+
+    .playday-card h3 {
+      margin: 0.4rem 0 0.3rem;
+      font-size: 1.02rem;
+      color: #e0f2fe;
+    }
+
+    .playday-card p {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      color: #bfdbfe;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 20% 0%, #38bdf8, #0ea5e9 40%, #0369a1 100%);
+      color: #0b1120;
+      box-shadow: 0 13px 28px rgba(56, 189, 248, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(248, 250, 252, 0.8);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .btn span.arrow {
+      font-size: 1rem;
+      line-height: 0;
+      margin-left: 0.05rem;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .social-link {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+    }
+
+    .social-link:hover {
+      color: #e5e7eb;
+      border-style: solid;
+      border-color: rgba(248, 250, 252, 0.8);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 1.6rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    footer a {
+      color: #9ca3af;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="card">
+      <header>
+        <div style="display:flex; gap:1.2rem; align-items:center;">
+          <div class="avatar">DF</div>
+          <div class="title-block">
+            <h1>Dave Forsyth</h1>
+            <p>Tech tinkerer, dog person, and co-owner of a boutique dog daycare in Burlington, Ontario.</p>
+            <div class="chip-row">
+              <span class="chip">
+                <span class="chip-dot"></span>
+                Building local dog projects
+              </span>
+              <span class="chip">Proxmox & homelab experiments</span>
+              <span class="chip">SEO, side hustles, small biz</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="layout">
+        <!-- Left side: about + current focus -->
+        <section class="panel">
+          <h2>About</h2>
+          <p>
+            I’m Dave – part dog-daycare owner, part homelab nerd. I split my time between
+            looking after dogs in Burlington and breaking / fixing servers, scripts, and side projects.
+          </p>
+          <p>
+            I like building small, useful things: tools for local businesses, automation scripts, and
+            dog-related projects that actually help people in the real world.
+          </p>
+
+          <h2 style="margin-top:1.15rem;">What I’m working on</h2>
+          <p>
+            Lately I’ve been experimenting with:
+          </p>
+          <div class="pill-list">
+            <span class="pill">Local SEO & directories</span>
+            <span class="pill">Dog daycare systems</span>
+            <span class="pill">Automation with Python</span>
+            <span class="pill">Self-hosted AI</span>
+            <span class="pill">Backups & storage chaos</span>
+          </div>
+        </section>
+
+        <!-- Right side: Playday Pups + links -->
+        <section class="panel">
+          <h2>Projects & Links</h2>
+          <p>
+            A few things I’m involved in and places you can find me online.
+          </p>
+
+          <div class="playday-card">
+            <div class="playday-tag"><span></span> Featured Project</div>
+            <h3>Playday Pups – Boutique Dog Daycare</h3>
+            <p>
+              My partner and I run a small, dog-first daycare in Burlington with smaller groups,
+              a relaxed vibe, and lots of outdoor time when the weather cooperates.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://playdaypups.ca" target="_blank" rel="noopener noreferrer">
+                Visit Playday Pups
+                <span class="arrow">↗</span>
+              </a>
+              <a class="btn btn-ghost" href="https://blog.playdaypups.ca" target="_blank" rel="noopener noreferrer">
+                Read the blog
+              </a>
+            </div>
+          </div>
+
+          <div class="socials">
+            <a class="social-link" href="https://github.com/dizavef" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <!-- Add / edit these as you like -->
+            <a class="social-link" href="https://mastodon.social/@PlaydayPups" target="_blank" rel="noopener noreferrer">
+              Mastodon
+            </a>
+            <a class="social-link" href="https://www.facebook.com/PlaydayPups/" target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+          </div>
+        </section>
+      </section>
+
+      <footer>
+        <p>
+          Built on <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.
+          If you ended up here randomly, say hi to a dog today.
+        </p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
